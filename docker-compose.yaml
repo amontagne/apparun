@@ -1,0 +1,17 @@
+services:
+  apparun_webapp:
+    image: apparun_webapp:latest
+    environment:
+      STREAMLIT_RUN_ARGS: "gui_script.py"
+    volumes:
+      - webapp_resources:/apparun
+    ports:
+    - "8501:8501"
+
+volumes:
+  webapp_resources:
+    driver: local
+    driver_opts:
+      type: none
+      o: bind
+      device: ${RESOURCES_PATH}
